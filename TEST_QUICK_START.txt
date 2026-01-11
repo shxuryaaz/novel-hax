@@ -1,0 +1,70 @@
+================================================================================
+QUICK TEST GUIDE - Novel-Backstory Consistency Checker
+================================================================================
+
+STEP 1: Install Dependencies
+-----------------------------
+pip install -r requirements.txt
+
+STEP 2: Set API Key (Required for actual testing)
+--------------------------------------------------
+# For OpenAI:
+export OPENAI_API_KEY='your-openai-api-key'
+
+# OR for Anthropic:
+export ANTHROPIC_API_KEY='your-anthropic-api-key'
+
+STEP 3: Validate Setup (No API key needed)
+-------------------------------------------
+python validate_setup.py
+
+Expected: All checks pass (except API key check if not set)
+
+STEP 4: Run Sample Test (API key required)
+-------------------------------------------
+# Test with consistent backstory (should return label = 1)
+python main.py --novel data/input/test_novel.txt --backstory data/input/test_backstory.txt --character "Alice" --verbose
+
+# Check results
+cat data/output/results.csv
+cat data/output/rationale.json
+
+STEP 5: Run Automated Test Suite (API key required)
+----------------------------------------------------
+python run_tests.py
+
+This will run:
+- Setup validation
+- Module import tests  
+- Basic system run test
+- Inconsistent backstory test
+
+EXPECTED RESULTS:
+-----------------
+Test 1 (Consistent Backstory):
+- Label: 1 (consistent)
+- Confidence: > 0.5
+- Output files created in data/output/
+
+Test 2 (Inconsistent Backstory):
+- Label: 0 (inconsistent)
+- Contradictions detected
+- Output files created in data/output_test2/
+
+TROUBLESHOOTING:
+----------------
+If "API key not provided":
+  -> Set environment variable: export OPENAI_API_KEY='your-key'
+
+If "Module not found":
+  -> Install dependencies: pip install -r requirements.txt
+
+If "No evidence retrieved":
+  -> Lower similarity_threshold in config/config.yaml (try 0.5)
+
+For more details, see:
+- TESTING.md (comprehensive guide)
+- HOW_TO_TEST.md (quick reference)
+- README.md (full documentation)
+
+================================================================================

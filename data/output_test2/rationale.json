@@ -1,0 +1,23 @@
+{
+  "metadata": {
+    "timestamp": "2026-01-11T13:43:06.830532",
+    "novel_path": "data\\input\\test_novel.txt",
+    "backstory_path": "data\\input\\test_backstory_inconsistent.txt",
+    "config": {
+      "aggregation_threshold": 0.5,
+      "hard_contradiction_threshold": 1.0,
+      "weighted_scoring": true
+    }
+  },
+  "final_result": {
+    "label": 0,
+    "confidence": 0.0,
+    "total_claims": 0,
+    "compatible_claims": 0,
+    "contradictory_claims": 0,
+    "has_hard_contradiction": false,
+    "weighted_score": null,
+    "overall_rationale": "No claims to validate."
+  },
+  "claim_results": []
+}

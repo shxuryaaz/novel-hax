@@ -1,0 +1,5 @@
+timestamp,novel_path,backstory_path,label,confidence,total_claims,compatible_claims,contradictory_claims,has_hard_contradiction,weighted_score,rationale_summary
+2026-01-11T13:43:06.830033,data\input\test_novel.txt,data\input\test_backstory_inconsistent.txt,0,0.0000,0,0,0,0,,No claims to validate.
+
+Claim Results:
+claim_id,is_compatible,confidence,num_contradictions,num_supporting_evidence,rationale

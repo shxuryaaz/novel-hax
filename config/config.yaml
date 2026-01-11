@@ -1,0 +1,88 @@
+# System Configuration for Novel-Backstory Consistency Checker
+
+# LLM Provider Configuration
+llm:
+  provider: "openai"  # Options: "openai", "anthropic", "local"
+  model: "gpt-4o"  # For OpenAI: "gpt-4o", "gpt-4o-mini", "gpt-4", "gpt-3.5-turbo", etc.
+  # For Anthropic: "claude-3-5-sonnet-20241022", "claude-3-opus-20240229", etc.
+  api_key: null  # Set via environment variable or config
+  temperature: 0.0  # Deterministic reasoning
+  max_tokens: 4096
+  timeout: 120
+
+# Pathway Configuration
+pathway:
+  vector_dim: 1536  # Dimension for embeddings (OpenAI ada-002 default)
+  chunk_size: 1000  # Characters per chunk
+  chunk_overlap: 200  # Overlap between chunks
+  enable_vector_store: true
+  enable_document_store: true
+
+# Ingestion Configuration
+ingestion:
+  detect_chapters: true
+  chapter_patterns:
+    - "chapter\\s+\\d+"
+    - "chapter\\s+[ivx]+"
+    - "^\\d+\\.\\s+"
+  min_chunk_size: 200
+  max_chunk_size: 2000
+
+# Novel Understanding Configuration
+novel_understanding:
+  extract_events: true
+  extract_state_changes: true
+  extract_commitments: true
+  build_timeline: true
+  build_constraint_graph: true
+  event_extraction_model: "gpt-4o"
+
+# Backstory Parsing Configuration
+backstory_parsing:
+  extract_atomic_claims: true
+  extract_constraints: true
+  extract_expected_behaviors: true
+  claim_validation: true
+
+# Evidence Retrieval Configuration
+retrieval:
+  top_k: 10
+  similarity_threshold: 0.7
+  timeline_grouping: true
+  max_segments_per_claim: 20
+
+# Reasoning Engine Configuration
+reasoning:
+  check_direct_contradiction: true
+  check_causal_impossibility: true
+  check_behavioral_mismatch: true
+  use_rule_checks: true
+  use_llm_reasoning: true
+  reasoning_model: "gpt-4o"
+  max_evidence_per_claim: 10
+
+# Aggregation Configuration
+aggregation:
+  hard_contradiction_threshold: 1.0  # Any hard contradiction -> label 0
+  weighted_scoring: true
+  claim_weights:
+    direct_contradiction: 1.0
+    causal_impossibility: 0.9
+    behavioral_mismatch: 0.7
+  final_threshold: 0.5  # Above this -> label 1
+
+# Output Configuration
+output:
+  csv_path: "data/output/results.csv"
+  rationale_path: "data/output/rationale.json"
+  include_evidence: true
+  include_timeline: true
+  include_confidence_scores: true
+
+# System Configuration
+system:
+  deterministic: true
+  seed: 42
+  verbose: true
+  log_level: "INFO"
+
